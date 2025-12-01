@@ -8,7 +8,7 @@ import 'package:permission_handler/permission_handler.dart';
 void main() => runApp(const MyApp());
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   MyAppState createState() => MyAppState();
@@ -29,21 +29,21 @@ class MyAppState extends State<MyApp> {
     }
   }
 
-  _openMacOsFile() async {
+  Future<void> _openMacOsFile() async {
     final result = await OpenFilex.open("/Downloads/flutter.png");
     setState(() {
       _openResult = "type=${result.type}  message=${result.message}";
     });
   }
 
-  _openWindowsFile() async {
+  Future<void> _openWindowsFile() async {
     final result = await OpenFilex.open("C:/Users/Lion/Downloads/flutter.png");
     setState(() {
       _openResult = "type=${result.type}  message=${result.message}";
     });
   }
 
-  _openLinuxFile() async {
+  Future<void> _openLinuxFile() async {
     final result = await OpenFilex.open("/home/mehdi/Downloads/flutter.jpg");
     setState(() {
       _openResult = "type=${result.type}  message=${result.message}";
@@ -51,7 +51,7 @@ class MyAppState extends State<MyApp> {
   }
 
   // ignore: unused_element
-  _openIOSFile() async {
+  Future<void> _openIOSFile() async {
     final result = await OpenFilex.open("some path in your iOS device");
     setState(() {
       _openResult = "type=${result.type}  message=${result.message}";
@@ -59,7 +59,7 @@ class MyAppState extends State<MyApp> {
   }
 
   // ignore: unused_element
-  _openAndroidPrivateFile() async {
+  Future<void> _openAndroidPrivateFile() async {
     //open an app private storage file
     final result = await OpenFilex.open(
         "/data/data/YOUR_PACKAGE_NAME/cache/IMG20230610192318.jpg");
@@ -69,7 +69,7 @@ class MyAppState extends State<MyApp> {
   }
 
   // ignore: unused_element
-  _openAndroidOtherAppFile() async {
+  Future<void> _openAndroidOtherAppFile() async {
     //open an external storage image file on android 13
     if (await Permission.manageExternalStorage.request().isGranted) {
       final result = await OpenFilex.open("/data/user/0/xxx/images/1.jpg");
@@ -80,7 +80,7 @@ class MyAppState extends State<MyApp> {
   }
 
   // ignore: unused_element
-  _openAndroidExternalImage() async {
+  Future<void> _openAndroidExternalImage() async {
     //open an external storage image file on android 13
     if (await Permission.photos.request().isGranted) {
       final result = await OpenFilex.open("/sdcard/Download/flutter.png");
@@ -91,7 +91,7 @@ class MyAppState extends State<MyApp> {
   }
 
   // ignore: unused_element
-  _openAndroidExternalVideo() async {
+  Future<void> _openAndroidExternalVideo() async {
     //open an external storage video file on android 13
     if (await Permission.videos.request().isGranted) {
       final result = await OpenFilex.open("/sdcard/Download/R-C.mp4");
@@ -102,7 +102,7 @@ class MyAppState extends State<MyApp> {
   }
 
   // ignore: unused_element
-  _openAndroidExternalAudio() async {
+  Future<void> _openAndroidExternalAudio() async {
     //open an external storage audio file on android 13
     if (await Permission.audio.request().isGranted) {
       final result = await OpenFilex.open("/sdcard/Download/R-C.mp3");
@@ -113,7 +113,7 @@ class MyAppState extends State<MyApp> {
   }
 
   // ignore: unused_element
-  _openAndroidExternalFile() async {
+  Future<void> _openAndroidExternalFile() async {
     //open an external storage file
     if (await Permission.manageExternalStorage.request().isGranted) {
       final result = await OpenFilex.open("/sdcard/Android/data/R-C.xml");

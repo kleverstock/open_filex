@@ -1,15 +1,19 @@
 name: open_filex
 description: A plug-in that can call native APP to open files with string result in flutter, support iOS(UTI) / android(intent) / PC(ffi) / web(dart:html)
-version: 4.7.0
-homepage: https://github.com/javaherisaber/open_file
+version: 5.0.0
+homepage: https://github.com/kleverstock/open_filex
+publish_to: 'none'
 
 dependencies:
   flutter:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
   ffi: ^2.0.1
+  web: ^1.1.1
 
 dev_dependencies:
-  flutter_lints: ^2.0.1
+  flutter_lints: ^6.0.0
 
 environment:
   sdk: '>=2.17.0 <4.0.0'

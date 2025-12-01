@@ -1,3 +1,8 @@
+## 5.0.0
+* Remove permission for images, video and audio
+* Migrate web code to use latest flutter web plugins, dart:web instead of deprecated flutter:html
+* Update flutter_lints plugins
+
 ## 4.7.0
 * Fix Android compatibility issues after Flutter 3.29.0 upgrade (Thanks to [mufassalhussain](https://github.com/mufassalhussain), PR[#19](https://github.com/javaherisaber/open_filex/pull/19))
 
